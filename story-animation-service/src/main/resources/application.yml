@@ -1,0 +1,69 @@
+server:
+  port: 8001
+
+spring:
+  application:
+    name: story-animation-service
+
+  datasource:
+    url: jdbc:h2:mem:story_animation
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  cache:
+    type: caffeine
+    caffeine:
+      spec:
+        expire-after-write: 30m
+        maximum-size: 1000
+
+logging:
+  level:
+    root: INFO
+    cn.edu.zut.storyanimation: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+animation:
+  text-analysis:
+    enabled: true
+    max-sentences: 100
+    max-words-per-sentence: 50
+
+  animation-generation:
+    enabled: true
+    default-fps: 30
+    default-duration: 10
+    max-duration: 60
+
+  cache:
+    enabled: true
+    ttl: 1800
+    max-size: 500
+
+  alignment:
+    enabled: true
+    algorithm: semantic
+    confidence-threshold: 0.7

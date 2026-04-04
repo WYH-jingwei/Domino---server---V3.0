@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.domino.mapper.QueryHistoryMapper">
+    
+    <!-- 结果映射 -->
+    <resultMap id="QueryHistoryResultMap" type="com.domino.entity.QueryHistory">
+        <id property="id" column="id" />
+        <result property="userId" column="user_id" />
+        <result property="originalText" column="original_text" />
+        <result property="cleanedText" column="cleaned_text" />
+        <result property="queryCount" column="query_count" />
+        <result property="queryTime" column="query_time" />
+        <result property="status" column="status" />
+        <result property="processingTime" column="processing_time" />
+    </resultMap>
+    
+    <!-- 根据ID查询 -->
+    <select id="selectById" resultMap="QueryHistoryResultMap">
+        SELECT * FROM query_history WHERE id = #{id}
+    </select>
+    
+    <!-- 分页查询用户的查询历史 -->
+    <select id="selectByUserId" resultMap="QueryHistoryResultMap">
+        SELECT * FROM query_history 
+        WHERE user_id = #{userId}
+        ORDER BY query_time DESC
+    </select>
+    
+    <!-- 获取用户的查询历史总数 -->
+    <select id="countByUserId" resultType="long">
+        SELECT COUNT(*) FROM query_history 
+        WHERE user_id = #{userId}
+    </select>
+    
+    <!-- 插入查询历史 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO query_history 
+        (user_id, original_text, cleaned_text, query_count, query_time, status, processing_time)
+        VALUES 
+        (#{userId}, #{originalText}, #{cleanedText}, #{queryCount}, #{queryTime}, #{status}, #{processingTime})
+    </insert>
+    <!-- 更新查询历史状态 -->
+    <update id="updateStatus">
+        UPDATE query_history SET status = #{status} WHERE id = #{id}
+    </update>
+    
+    <!-- 更新处理时间 -->
+    <update id="updateProcessingTime">
+        UPDATE query_history SET processing_time = #{processingTime} WHERE id = #{id}
+    </update>
+    
+    <!-- 根据用户ID删除历史记录 -->
+    <delete id="deleteByUserId">
+        DELETE FROM query_history WHERE user_id = #{userId}
+    </delete>
+    
+    <!-- 删除指定的历史记录 -->
+    <delete id="deleteByIdAndUserId">
+        DELETE FROM query_history WHERE id = #{id} AND user_id = #{userId}
+    </delete>
+</mapper>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.domino.mapper.SrsMapper">
+
+    <resultMap id="SrsItemMap" type="com.domino.entity.SrsItem">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="word" column="word"/>
+        <result property="intervalIndex" column="interval_index"/>
+        <result property="nextReviewDate" column="next_review_date"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="findDueOnOrBefore" resultMap="SrsItemMap">
+        SELECT * FROM srs_items
+        WHERE user_id = #{userId}
+          AND next_review_date &lt;= #{date}
+        ORDER BY next_review_date ASC, id ASC
+    </select>
+
+    <select id="findByUserAndWord" resultMap="SrsItemMap">
+        SELECT * FROM srs_items WHERE user_id = #{userId} AND word = #{word}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO srs_items (user_id, word, interval_index, next_review_date)
+        VALUES (#{userId}, #{word}, #{intervalIndex}, #{nextReviewDate})
+    </insert>
+
+    <update id="updateSchedule">
+        UPDATE srs_items
+        SET interval_index = #{intervalIndex},
+            next_review_date = #{nextReviewDate},
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = #{id}
+    </update>
+</mapper>

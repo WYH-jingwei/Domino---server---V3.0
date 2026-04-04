@@ -1,0 +1,230 @@
+# 应用配置
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: domino-phonetic
+  # 数据源配置 - 使用H2文件数据库
+  datasource:
+    url: jdbc:h2:file:./data/domino_phonetic;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_UPPER=false
+    username: sa
+    password: sa
+    driver-class-name: org.h2.Driver
+    # Druid连接池配置
+    druid:
+      # 初始化时建立的物理连接数
+      initial-size: 5
+      # 最小空闲连接池数量
+      min-idle: 5
+      # 最大活跃连接数
+      max-active: 20
+      # 配置获取连接等待超时的时间
+      max-wait: 60000
+      # 配置间隔多久才进行一次检测，检测需要关闭的空闲连接，单位是毫秒
+      time-between-eviction-runs-millis: 60000
+      # 配置一个连接在池中最小生存的时间，单位是毫秒
+      min-evictable-idle-time-millis: 300000
+      # 验证数据库连接的SQL
+      validation-query: SELECT 1 FROM DUAL
+      # 申请连接的时候检测，如果空闲时间大于timeBetweenEvictionRunsMillis，执行validationQuery检测连接是否有效
+      test-while-idle: true
+      # 申请连接时执行validationQuery检测连接是否有效，这会降低性能
+      test-on-borrow: false
+      # 归还连接时执行validationQuery检测连接是否有效，这会降低性能
+      test-on-return: false
+      # 配置监控统计拦截的filters（去掉 wall 以便 H2 的 CREATE INDEX IF NOT EXISTS 等语句能执行）
+      filters: stat,log4j2
+      # 配置 DruidStatFilter
+      web-stat-filter:
+        enabled: true
+        url-pattern: /*
+        exclusions: "*.js,*.gif,*.jpg,*.bmp,*.png,*.css,*.ico,/druid/*"
+      # 配置 DruidStatViewServlet
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        login-username: ${DRUID_USERNAME:admin}
+        login-password: ${DRUID_PASSWORD:admin_secure_change_me} # 生产环境请务必修改
+        reset-enable: false
+        # IP白名单
+        allow: 127.0.0.1
+        # IP黑名单
+        deny: 192.168.1.100
+  # SQL初始化配置
+  sql:
+    init:
+      schema-locations: classpath:db-schema.sql
+      mode: always
+      continue-on-error: true
+  # 文件上传配置
+  servlet:
+    multipart:
+      # 最大文件大小
+      max-file-size: 50MB
+      # 最大请求大小
+      max-request-size: 50MB
+
+# 监控配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# JWT配置
+app:
+  jwtSecret: ${JWT_SECRET:domino_phonetic_jwt_secret_2026_abc12345678901234567890123456789012345678} # 生产环境请务必通过环境变量覆盖
+  jwtExpirationInMs: 86400000                                 # Token过期时间：24小时（毫秒）
+
+# 项目配置
+project:
+  name: "Domino英语音标批量查询程序"
+  version: "1.0"
+  description: "支持批量导入、高效查询、音标展示与导出的英语音标查询工具"
+
+# MyBatis配置
+mybatis:
+  # mapper XML文件位置
+  mapper-locations: classpath:mapper/*.xml
+  # 实体类包路径
+  type-aliases-package: com.domino.entity
+  # 配置项
+  configuration:
+    # 驼峰命名映射
+    map-underscore-to-camel-case: true
+    # 开启缓存
+    cache-enabled: true
+    # 延迟加载
+    lazy-loading-enabled: true
+    # 是否允许单个语句返回多个结果集
+    multiple-result-sets-enabled: true
+    # 是否使用列标签代替列名
+    use-column-label: true
+    # 是否自动生成主键
+    use-generated-keys: true
+    # 指定JDBC类型用于空值
+    jdbc-type-for-null: NULL
+    # 默认的执行器
+    default-executor-type: REUSE
+
+# PageHelper分页插件配置
+pagehelper:
+  helperDialect: mysql
+  reasonable: true
+  supportMethodsArguments: true
+  params: count=countSql
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.domino: DEBUG
+    org.springframework.jdbc.datasource: DEBUG
+    com.baomidou.mybatisplus: DEBUG
+  # 日志文件输出
+  file:
+    name: logs/domino-phonetic.log
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /  # 改为/，接口路径为 /api/auth/login 而非 /api/api/auth/login
+  tomcat:
+    uri-encoding: UTF-8
+    max-threads: 200
+    min-spare-threads: 10
+    # 允许吞吐更大的请求体，防止连接重置
+    max-swallow-size: -1
+    # 表单POST最大大小
+    max-http-form-post-size: 50MB
+
+# 业务配置
+business:
+  phonetic:
+    # API调用超时时间（毫秒）
+    api-timeout: 3000
+    # 并行处理数量
+    parallel-count: 20
+    # 缓存过期时间（秒）
+    cache-expire: 86400
+  
+  file:
+    # 允许的文件格式
+    allowed-extensions: txt,csv
+    # 最大单词数量
+    max-word-count: 1000
+
+# 音标排版配置
+phonetic:
+  layout:
+    # Word文档配置
+    word:
+      font-family: "Doulos SIL"
+      font-size: 18
+      color: "#666666"
+      italic: true
+      spacing:
+        before: 100
+        after: 200
+        line: 280
+
+    # PDF文档配置
+    pdf:
+      font-family: "Doulos SIL"
+      font-size: 12
+      color: "#666666"
+      italic: true
+      background-color: "#F5F5F5"
+      padding: 5
+
+    # 原文配置
+    text:
+      font-family: "Calibri"
+      font-size: 24
+      color: "#000000"
+      spacing:
+        line: 360
+
+# 动画服务配置
+animation:
+  service:
+    url: "http://localhost:8000"
+    timeout: 60000
+
+# Fal.ai API 配置
+falai:
+  api-key: ${FALAI_API_KEY:} # 生产环境请务必通过环境变量提供
+  svd-endpoint: "/fal-ai/fast-svd"
+
+video:
+  generation:
+    storage-dir: "./data/video-generation"
+    poll-interval-ms: 2000
+    max-concurrent-jobs: 1
+    job-ttl-hours: 24
+    story-animation:
+      enabled: false
+      base-url: "http://localhost:8001"
+      timeout-ms: 15000
+    comfyui:
+      base-url: "http://localhost:8188"
+      request-timeout-ms: 600000
+      workflow-template-location: ""
+      pointer-mapping:
+        positive-prompt-pointer: ""
+        negative-prompt-pointer: ""
+        seed-pointer: ""
+        steps-pointer: ""
+        cfg-pointer: ""
+        width-pointer: ""
+        height-pointer: ""
+        frames-pointer: ""
+        fps-pointer: ""
+        image-name-pointer: ""

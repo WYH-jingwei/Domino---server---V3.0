@@ -1,0 +1,186 @@
+# MySQL生产环境配置
+spring:
+  application:
+    name: domino-phonetic
+  # 数据源配置 - 使用MySQL数据库
+  datasource:
+    url: jdbc:mysql://localhost:3306/domino_phonetic?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:root123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # Druid连接池配置
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 50
+      max-wait: 60000
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      validation-query: SELECT 1 FROM DUAL
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      filters: stat,log4j2,wall
+      web-stat-filter:
+        enabled: true
+        url-pattern: /*
+        exclusions: "*.js,*.gif,*.jpg,*.bmp,*.png,*.css,*.ico,/druid/*"
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        login-username: ${DRUID_USERNAME:admin}
+        login-password: ${DRUID_PASSWORD:admin_secure_change_me}
+        reset-enable: false
+        allow: 127.0.0.1
+        deny: ""
+  # SQL初始化配置
+  sql:
+    init:
+      schema-locations: classpath:db-schema-mysql.sql
+      mode: always
+      continue-on-error: true
+
+# 监控配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: domino-phonetic
+
+# JWT配置
+app:
+  jwtSecret: ${JWT_SECRET:domino_phonetic_jwt_secret_2026_abc12345678901234567890123456789012345678}
+  jwtExpirationInMs: 86400000
+
+# 项目配置
+project:
+  name: "Domino英语音标批量查询程序"
+  version: "1.0"
+  description: "支持批量导入、高效查询、音标展示与导出的英语音标查询工具"
+
+# MyBatis配置
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.domino.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: true
+    lazy-loading-enabled: true
+    multiple-result-sets-enabled: true
+    use-column-label: true
+    use-generated-keys: true
+    jdbc-type-for-null: NULL
+    default-executor-type: REUSE
+
+# PageHelper分页插件配置
+pagehelper:
+  helperDialect: mysql
+  reasonable: true
+  supportMethodsArguments: true
+  params: count=countSql
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.domino: DEBUG
+    org.springframework.jdbc.datasource: DEBUG
+  file:
+    name: logs/domino-phonetic.log
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  tomcat:
+    uri-encoding: UTF-8
+    max-threads: 200
+    min-spare-threads: 10
+    max-swallow-size: -1
+    max-http-form-post-size: 50MB
+
+# 业务配置
+business:
+  phonetic:
+    api-timeout: 3000
+    parallel-count: 20
+    cache-expire: 86400
+  
+  file:
+    allowed-extensions: txt,csv
+    max-word-count: 1000
+
+# 音标排版配置
+phonetic:
+  layout:
+    word:
+      font-family: "Doulos SIL"
+      font-size: 18
+      color: "#666666"
+      italic: true
+      spacing:
+        before: 100
+        after: 200
+        line: 280
+
+    pdf:
+      font-family: "Doulos SIL"
+      font-size: 12
+      color: "#666666"
+      italic: true
+      background-color: "#F5F5F5"
+      padding: 5
+
+    text:
+      font-family: "Calibri"
+      font-size: 24
+      color: "#000000"
+      spacing:
+        line: 360
+
+# 动画服务配置
+animation:
+  service:
+    url: "http://localhost:8000"
+    timeout: 60000
+
+# Fal.ai API 配置
+falai:
+  api-key: ${FALAI_API_KEY:}
+  svd-endpoint: "/fal-ai/fast-svd"
+
+video:
+  generation:
+    storage-dir: "./data/video-generation"
+    poll-interval-ms: 2000
+    max-concurrent-jobs: 1
+    job-ttl-hours: 24
+    story-animation:
+      enabled: false
+      base-url: "http://localhost:8001"
+      timeout-ms: 15000
+    comfyui:
+      base-url: "http://localhost:8188"
+      request-timeout-ms: 600000
+      workflow-template-location: ""
+      pointer-mapping:
+        positive-prompt-pointer: ""
+        negative-prompt-pointer: ""
+        seed-pointer: ""
+        steps-pointer: ""
+        cfg-pointer: ""
+        width-pointer: ""
+        height-pointer: ""
+        frames-pointer: ""
+        fps-pointer: ""
+        image-name-pointer: ""

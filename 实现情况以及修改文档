@@ -1,0 +1,194 @@
+﻿# Domino 实现情况与修改交接文档
+
+## 1. 对照 `docs/VIBE_CODING_BATTLE_MANUAL.md` 的实现情况
+
+### 1.1 已实现（可运行的 MVP / 基础版）
+
+1) 批量查询
+- 后端：`POST /queries` 可一次提交多词/多行。
+- 能力：返回逐项结果；空输入校验；200 条上限；重复词去重查询后再按输入顺序展开。
+- 前端：`QueryView` 增加失败行重试按钮。
+
+2) 导出单词本
+- 后端：`GET /api/files/export/csv`。
+- 支持范围：`scope=all|favorites|range`，可带 `startTime/endTime`（range）。
+- 导出列：`word, phonetic, definition, source, timestamp`。
+- 前端：`FavoritesView` 的导出按钮已接后端 CSV。
+
+3) 绘本生成视频
+- 后端：`POST /api/video/jobs` 创建任务，`GET /api/video/jobs/{jobId}` 查状态，`GET /api/video/jobs/{jobId}/result` 下载。
+- 状态：`PENDING/RUNNING/SUCCEEDED/FAILED/CANCELLED`。
+- 兼容：当 `shots` 为空时走 mock 任务，避免链路直接失败。
+
+4) 发音检验（MVP）
+- 后端：`/api/v1/pronunciation/health`、`POST /api/v1/pronunciation/jobs`、`GET /api/v1/pronunciation/jobs/{jobId}`。
+- 前端：`/pronunciation` 页面可提交并查看任务状态与三项评分字段（当前为占位算法）。
+
+5) SRS 艾宾浩斯（基础版）
+- 后端：`GET /api/v1/srs/today`、`POST /api/v1/srs/review`。
+- 逻辑：按间隔序列推进（`SrsScheduler`）。
+- 前端：`/srs` 页面有今日复习入口与操作。
+
+6) 学习奖励机制（基础版）
+- 后端：`GET /api/v1/rewards/balance`、`POST /api/v1/rewards/grant`（幂等键防重复发放）、`GET /api/v1/rewards/ledger`（流水）。
+- 前端：`/rewards` 展示积分与最近流水。
+
+7) 评论区（基础版）
+- 后端：`GET /api/v1/comments`、`POST /api/v1/comments`、`DELETE /api/v1/comments/{id}?userId=...`。
+- 能力：对象关联（targetType/targetId）+ 基础长度/敏感词/频率限制。
+- 前端：`/comments` 页面可查看、发布、删除本人评论。
+
+8) 检测脚本（手册 1.x）
+- 已新增：`scripts/check-batch-query.mjs`、`check-export-wordbook.mjs`、`check-picturebook-video.mjs`、`check-pronunciation.mjs`、`check-srs.mjs`、`check-reward.mjs`、`check-comments.mjs`。
+
+---
+
+### 1.2 部分实现 / 细化不足（当前问题）
+
+1) 手册要求“严格统一目录结构”未完全达成
+- 前端 `modules/<feature>/` 已有 `api/views`，但 `store.js/components/tests` 尚未全部补齐。
+- 后端虽然已按模块拆分 controller/service/mapper，但 repository/dto 命名规范未完全统一到手册格式。
+
+2) 测试体系未完全达成手册标准
+- 已有部分单测（如 `BatchQueryValidationTest`、`SrsSchedulerTest`、`VideoJobStateMachineTest`），但覆盖率门槛（>=80%）未完成验证。
+- E2E（Playwright）和 Lighthouse 门禁尚未落地。
+
+3) 发音检验是 MVP
+- 目前为“可跑通链路 + 占位评分”，非真实语音评测引擎。
+
+4) 视频链路为可用基础版
+- 状态与任务链路可用；但断线重连、回退轮询等高级稳定性方案未完全实现。
+
+5) 文档交付项未完全补齐
+- `docs/features/*.md`、测试用例评审文档、回滚文档等手册要求产物尚未完整建立。
+
+---
+
+### 1.3 当前可见问题（需要后续优化）
+
+1) 登录状态展示
+- 原导航项目较多时可能被挤压；已做换行与首页快捷入口增强，但仍建议后续做“更多”下拉菜单以稳定展示。
+
+2) 本地环境依赖
+- 后端运行必须 JDK17+（本项目建议 JDK21/23）；若机器默认 JDK8（例如 Hadoop 依赖），需用“项目专用终端临时切换 JAVA_HOME”。
+
+3) H2 文件锁
+- 多实例启动会导致 `domino_phonetic.mv.db` 被锁。需确保仅一个后端实例运行。
+
+---
+
+## 2. 为了让项目跑起来，做过哪些“环境/临时性”调整
+
+> 这一节用于队友接手时快速判断哪些可保留、哪些可回滚。
+
+### 2.1 建议保留（稳定运行所需）
+
+1) `DataSourceConfig` 过滤器
+- 文件：`Domino - server/src/main/java/com/domino/config/DataSourceConfig.java`
+- 修改：`dataSource.setFilters("stat,log4j2")`（替代 `stat,wall`）。
+- 原因：`wall` 会拦截 `db-schema.sql` 中的 `CREATE INDEX IF NOT EXISTS`，导致启动初始化失败。
+- 结论：建议保留此修改。
+
+2) `.gitignore` 清理运行产物
+- 文件：`Domino - server/.gitignore`、`frontend/.gitignore`
+- 作用：忽略 H2 数据库文件、日志、前端 `.npm-cache`，避免污染提交。
+- 结论：建议保留。
+
+### 2.2 仅本地运行操作（未固化到代码）
+
+1) 项目运行使用 JDK23 临时环境
+- 仅在终端设置：
+  - `JAVA_HOME=C:\Program Files\Java\jdk-23`
+  - `Path` 前置 `%JAVA_HOME%\bin`
+- 说明：不改系统全局，兼容 Hadoop/JDK8 场景。
+
+2) 前端 npm 缓存路径
+- 本地运行用：`npm_config_cache=d:\code\domino\frontend\.npm-cache`
+- 说明：用于规避本机全局 npm 缓存权限报错（EPERM）。
+
+3) 启动流程
+- 后端：`Domino - server` 目录启动。
+- 前端：`frontend` 目录 `npm run dev`。
+
+### 2.3 如果队友坚持“回滚到最小改动”
+
+可回滚项（不影响核心功能但会影响本机稳定性）：
+- `DataSourceConfig` 的 `stat,log4j2` 改回 `stat,wall`（不建议，可能再次启动失败）。
+- 首页快捷入口和导航样式优化（仅 UI 可见性增强，业务无耦合，可按团队 UI 策略决定）。
+
+不可随便回滚项（属于手册功能实现本体）：
+- `modules` 下新增功能代码（pronunciation/srs/reward/comment）。
+- `db-schema.sql` 中新增业务表结构。
+- `scripts/check-*.mjs` 检测脚本。
+
+---
+
+## 3. 接手同学快速验证清单
+
+1) 后端启动后访问：`http://localhost:8080/api/v1/pronunciation/health` 返回 `ok`。
+2) 前端访问：`http://localhost:3000/`，登录后在首页看到“学习功能快捷入口”。
+3) 关键 API 快验：
+- `/api/v1/srs/today?userId=...`
+- `/api/v1/rewards/balance?userId=...`
+- `/api/v1/rewards/ledger?userId=...`
+- `/api/v1/comments?targetType=word&targetId=apple`
+4) 跑脚本：`node scripts/check-*.mjs`（按手册 7 个脚本逐个跑）。
+
+---
+
+## 4. 备注
+- 本文档用于工程交接，优先反映“当前仓库状态 + 可运行事实”。
+- 若后续目标升级为“严格通过手册全部质量门禁”，需补 CI、覆盖率、E2E、文档产物。
+
+---
+
+## 5. 下一步计划（按 MoSCoW 优先级）
+
+### Must（建议本周完成）
+
+1) 批量查询稳定化补齐
+- 增加真正的限流策略（按用户/IP）与错误码规范。
+- 将失败项结构化返回（统一字段：code/message/retriable）。
+- 补 `BatchQueryValidationTest` 的异常分支与性能边界测试。
+
+2) 导出单词本一致性
+- 补“历史/收藏/时间区间”在 CSV 与 Excel 的同构导出（当前 Excel 还是按 queryId 导出）。
+- 前端增加导出弹窗（全部/收藏/时间区间）并联调接口。
+
+3) 绘本视频链路稳态
+- 前端补 WebSocket 断连回退轮询、恢复后自动切回订阅。
+- 增加失败任务可见错误原因与重试入口。
+
+### Should（下一迭代）
+
+1) 发音检验从 MVP 升级
+- 接真实评分服务（或 mock 服务协议标准化），补任务队列与超时/重试策略。
+- 前端补录音上传流程与结果回看历史。
+
+2) SRS 业务化
+- 打通查询历史/收藏 -> 自动生成复习项。
+- 增加“今日复习卡片”操作埋点与统计接口。
+
+### Could（有余力再做）
+
+1) 奖励机制深化
+- 事件总线：签到、复习完成、发音达标自动触发积分发放。
+- 徽章规则与徽章展示页。
+
+2) 评论区增强
+- 接入更完整风控（频控窗口可配置、敏感词库外置）。
+- 增加分页、排序、管理员审核接口。
+
+### Won't（当前迭代不做）
+
+- 社区运营复杂能力（举报仲裁、推荐流）。
+- 高级语音诊断（音素级可视化）。
+
+---
+
+## 6. 接手执行建议（一天内落地版）
+
+- 上午：先跑 7 个 `scripts/check-*.mjs`，记录当前通过/失败矩阵。
+- 中午前：补 Must-2 导出弹窗 + 后端导出一致性。
+- 下午：补 Must-1 限流 + Must-3 前端回退轮询。
+- 收尾：补 2~3 个关键测试 + 更新交接文档与回滚说明。

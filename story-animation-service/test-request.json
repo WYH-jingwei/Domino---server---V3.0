@@ -1,0 +1,11 @@
+{
+  "text": "The cat sat on the mat. It was very happy. The sun was shining brightly.",
+  "style": "CARTOON",
+  "quality": "MEDIUM",
+  "includeSubtitles": true,
+  "loop": false,
+  "duration": 15,
+  "fps": 30,
+  "backgroundColor": "#ffffff",
+  "textColor": "#000000"
+}

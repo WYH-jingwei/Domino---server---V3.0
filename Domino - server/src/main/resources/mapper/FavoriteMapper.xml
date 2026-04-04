@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.domino.mapper.FavoriteMapper">
+    
+    <!-- 结果映射 -->
+    <resultMap id="UserFavoriteResultMap" type="com.domino.entity.UserFavorite">
+        <id property="id" column="id" />
+        <result property="userId" column="user_id" />
+        <result property="word" column="word" />
+        <result property="phoneticData" column="phonetic_data" />
+        <result property="createdTime" column="created_time" />
+        <result property="remark" column="remark" />
+        <result property="category" column="category" />
+    </resultMap>
+    
+    <!-- 根据ID查询 -->
+    <select id="selectById" resultMap="UserFavoriteResultMap">
+        SELECT * FROM user_favorites WHERE id = #{id}
+    </select>
+    
+    <!-- 查询用户是否已收藏指定单词 -->
+    <select id="selectByUserIdAndWord" resultMap="UserFavoriteResultMap">
+        SELECT * FROM user_favorites 
+        WHERE user_id = #{userId} AND word = #{word}
+    </select>
+    
+    <!-- 分页查询用户的收藏列表 -->
+    <select id="selectByUserId" resultMap="UserFavoriteResultMap">
+        SELECT * FROM user_favorites 
+        WHERE user_id = #{userId}
+        <if test="category != null and category != ''">
+            AND category = #{category}
+        </if>
+        ORDER BY created_time DESC
+    </select>
+    
+    <!-- 插入收藏 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user_favorites 
+        (user_id, word, phonetic_data, created_time, remark, category)
+        VALUES 
+        (#{userId}, #{word}, #{phoneticData}, #{createdTime}, #{remark}, #{category})
+    </insert>
+    
+    <!-- 更新收藏信息 -->
+    <update id="update">
+        UPDATE user_favorites
+        SET
+            phonetic_data = #{phoneticData},
+            remark = #{remark},
+            category = #{category}
+        WHERE id = #{id}
+    </update>
+    
+    <!-- 删除收藏 -->
+    <delete id="deleteByIdAndUserId">
+        DELETE FROM user_favorites WHERE id = #{id} AND user_id = #{userId}
+    </delete>
+    
+    <!-- 根据单词删除收藏 -->
+    <delete id="deleteByUserIdAndWord">
+        DELETE FROM user_favorites WHERE user_id = #{userId} AND word = #{word}
+    </delete>
+    
+    <!-- 搜索收藏 -->
+    <select id="searchByKeyword" resultMap="UserFavoriteResultMap">
+        SELECT * FROM user_favorites 
+        WHERE user_id = #{userId}
+        AND (word LIKE CONCAT('%', #{keyword}, '%') OR remark LIKE CONCAT('%', #{keyword}, '%'))
+        ORDER BY created_time DESC
+    </select>
+</mapper>

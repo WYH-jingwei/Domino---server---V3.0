@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.domino.mapper.PhoneticMapper">
+    
+    <!-- 结果映射 -->
+    <resultMap id="PhoneticResultMap" type="com.domino.entity.PhoneticResult">
+        <id property="id" column="id" />
+        <result property="queryId" column="query_id" />
+        <result property="word" column="word" />
+        <result property="ukPhonetic" column="uk_phonetic" />
+        <result property="usPhonetic" column="us_phonetic" />
+        <result property="audioUrl" column="audio_url" />
+        <result property="ukAudio" column="uk_audio" />
+        <result property="usAudio" column="us_audio" />
+        <result property="enDefinition" column="en_definition" />
+        <result property="zhDefinition" column="zh_definition" />
+        <result property="confidenceScore" column="confidence_score" />
+        <result property="source" column="source" />
+        <result property="hasError" column="has_error" />
+        <result property="errorMessage" column="error_message" />
+    </resultMap>
+    
+    <!-- 根据ID查询 -->
+    <select id="selectById" resultMap="PhoneticResultMap">
+        SELECT * FROM phonetic_results WHERE id = #{id}
+    </select>
+    
+    <!-- 根据查询ID查询音标结果列表 -->
+    <select id="selectByQueryId" resultMap="PhoneticResultMap">
+        SELECT * FROM phonetic_results 
+        WHERE query_id = #{queryId}
+        ORDER BY id
+    </select>
+    
+    <!-- 批量插入音标结果 -->
+    <insert id="batchInsert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO phonetic_results 
+        (query_id, word, uk_phonetic, us_phonetic, audio_url, uk_audio, us_audio, en_definition, zh_definition, confidence_score, source, has_error, error_message)
+        VALUES 
+        <foreach collection="results" item="result" separator=",">
+            (#{result.queryId}, #{result.word}, #{result.ukPhonetic}, #{result.usPhonetic}, #{result.audioUrl}, #{result.ukAudio}, #{result.usAudio}, #{result.enDefinition}, #{result.zhDefinition}, #{result.confidenceScore}, #{result.source}, #{result.hasError}, #{result.errorMessage})
+        </foreach>
+    </insert>
+    
+    <!-- 更新音标结果 -->
+    <update id="update">
+        UPDATE phonetic_results
+        SET
+            uk_phonetic = #{ukPhonetic},
+            us_phonetic = #{usPhonetic},
+            audio_url = #{audioUrl},
+            uk_audio = #{ukAudio},
+            us_audio = #{usAudio},
+            en_definition = #{enDefinition},
+            zh_definition = #{zhDefinition},
+            confidence_score = #{confidenceScore},
+            source = #{source},
+            has_error = #{hasError},
+            error_message = #{errorMessage}
+        WHERE id = #{id}
+    </update>
+    
+    <!-- 根据查询ID删除音标结果 -->
+    <delete id="deleteByQueryId">
+        DELETE FROM phonetic_results WHERE query_id = #{queryId}
+    </delete>
+    
+    <!-- 搜索音标结果 -->
+    <select id="searchByKeyword" resultMap="PhoneticResultMap">
+        SELECT pr.* FROM phonetic_results pr
+        JOIN query_history qh ON pr.query_id = qh.id
+        WHERE qh.user_id = #{userId}
+        AND pr.word LIKE CONCAT('%', #{keyword}, '%')
+        ORDER BY pr.id DESC
+    </select>
+
+    <select id="selectWordbookRowsFromHistory" resultType="com.domino.dto.WordbookExportRow">
+        SELECT pr.word AS word,
+               pr.uk_phonetic AS ukPhonetic,
+               pr.us_phonetic AS usPhonetic,
+               COALESCE(pr.zh_definition, pr.en_definition, '') AS definition,
+               'history' AS source,
+               qh.query_time AS occurredAt
+        FROM phonetic_results pr
+        INNER JOIN query_history qh ON pr.query_id = qh.id
+        WHERE qh.user_id = #{userId}
+        ORDER BY qh.query_time DESC, pr.id ASC
+    </select>
+
+    <select id="selectWordbookRowsFromHistoryRange" resultType="com.domino.dto.WordbookExportRow">
+        SELECT pr.word AS word,
+               pr.uk_phonetic AS ukPhonetic,
+               pr.us_phonetic AS usPhonetic,
+               COALESCE(pr.zh_definition, pr.en_definition, '') AS definition,
+               'history' AS source,
+               qh.query_time AS occurredAt
+        FROM phonetic_results pr
+        INNER JOIN query_history qh ON pr.query_id = qh.id
+        WHERE qh.user_id = #{userId}
+          AND qh.query_time &gt;= #{startTime}
+          AND qh.query_time &lt;= #{endTime}
+        ORDER BY qh.query_time DESC, pr.id ASC
+    </select>
+</mapper>
