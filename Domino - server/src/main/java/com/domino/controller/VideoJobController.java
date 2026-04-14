@@ -72,7 +72,7 @@ public class VideoJobController {
             }
         }
         if (output == null) {
-            output = job.getOutputs().getFirst();
+            output = job.getOutputs().get(0);
         }
 
         Path path = Path.of(output.getLocalPath());

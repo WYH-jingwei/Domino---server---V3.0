@@ -268,7 +268,7 @@ public class VideoJobRunner {
     private String buildGlobalConsistencyHint(CreateVideoJobRequest request) {
         if (request.getShots() == null || request.getShots().isEmpty()) return "";
         StringBuilder sb = new StringBuilder();
-        VideoShotRequest first = request.getShots().getFirst();
+        VideoShotRequest first = request.getShots().get(0);
         if (first.getPageText() != null && !first.getPageText().isBlank()) {
             sb.append(first.getPageText().trim());
         }
