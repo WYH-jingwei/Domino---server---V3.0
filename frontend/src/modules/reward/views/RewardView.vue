@@ -69,29 +69,35 @@ function fmt(ts) {
   padding: 24px;
 }
 .page-title {
-  color: var(--text-light, #e8f4ff);
+  color: var(--text-light);
+  background: linear-gradient(135deg, #FF7F50, #FFB65F);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 .muted {
-  color: var(--text-muted, #8aa4c0);
+  color: var(--text-muted);
 }
 .err {
-  color: #f87171;
+  color: #E57373;
 }
 .card {
   margin-top: 16px;
-  padding: 20px;
-  border-radius: 12px;
-  background: rgba(15, 40, 65, 0.6);
-  border: 1px solid rgba(0, 180, 255, 0.2);
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
 }
 .points {
   font-size: 1.2rem;
-  color: var(--text-light, #fff);
+  color: var(--primary-color);
+  font-weight: 700;
 }
 .sub {
   margin-top: 16px;
   font-size: 1rem;
-  color: var(--text-light, #fff);
+  color: var(--text-light);
 }
 .ledger {
   margin: 8px 0 0;
@@ -102,10 +108,10 @@ function fmt(ts) {
   display: grid;
   grid-template-columns: 1fr auto auto;
   gap: 12px;
-  padding: 6px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color);
 }
-.evt { color: var(--text-light, #fff); }
-.pt { color: #4ade80; font-weight: 600; }
-.tm { color: var(--text-muted, #8aa4c0); font-size: 0.85rem; }
+.evt { color: var(--text-light); }
+.pt { color: #4CAF50; font-weight: 600; }
+.tm { color: var(--text-muted); font-size: 0.85rem; }
 </style>

@@ -417,7 +417,7 @@ export default {
   text-align: center;
   margin-bottom: 10px;
   color: var(--text-light);
-  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  background: linear-gradient(135deg, #FF7F50, #FFB65F);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -437,22 +437,22 @@ export default {
 
 .tech-textarea {
   width: 100%;
-  background: rgba(16, 24, 39, 0.8);
-  border: 1px solid rgba(0, 180, 255, 0.3);
-  border-radius: 12px;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
   padding: 16px;
   font-size: 16px;
   color: var(--text-light);
   resize: vertical;
   min-height: 100px;
-  transition: all 0.3s ease;
+  transition: all 0.3s ease-in-out;
   font-family: inherit;
 }
 
 .tech-textarea:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(0, 180, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(255,127,80,0.15);
 }
 
 .search-controls {
@@ -477,13 +477,14 @@ export default {
   background: none;
   border: none;
   cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 4px;
-  transition: all 0.3s ease;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: all 0.3s ease-in-out;
 }
 
 .clear-history:hover {
-  background: rgba(0, 180, 255, 0.1);
+  background: var(--primary-light);
+  transform: scale(1.05);
 }
 
 .history-tags {
@@ -493,20 +494,21 @@ export default {
 }
 
 .history-tag {
-  background: rgba(16, 24, 39, 0.8);
-  border: 1px solid rgba(0, 180, 255, 0.3);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
   border-radius: 20px;
   padding: 8px 16px;
   font-size: 14px;
   color: var(--text-muted);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.3s ease-in-out;
 }
 
 .history-tag:hover {
-  background: rgba(0, 180, 255, 0.1);
+  background: var(--primary-light);
   border-color: var(--primary-color);
   color: var(--primary-color);
+  transform: scale(1.05);
 }
 
 .results-grid {
@@ -520,6 +522,16 @@ export default {
   padding: 24px;
   position: relative;
   overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  transition: all 0.3s ease-in-out;
+}
+
+.result-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(255,127,80,0.15);
+  border-color: rgba(255,127,80,0.3);
 }
 
 .result-card::before {
@@ -529,7 +541,7 @@ export default {
   left: 0;
   width: 4px;
   height: 100%;
-  background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+  background: linear-gradient(to bottom, #FF7F50, #FFB65F);
 }
 
 .word-header {
@@ -544,6 +556,7 @@ export default {
   font-weight: 700;
   color: var(--text-light);
   margin: 0;
+  font-family: 'VAG Rounded', 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
 }
 
 .phonetic-info {
@@ -562,8 +575,8 @@ export default {
 .phonetic-text {
   font-size: 18px;
   font-weight: 600;
-  color: var(--primary-color);
-  font-family: 'Courier New', monospace;
+  color: var(--secondary-color);
+  font-family: 'VAG Rounded', 'Comic Sans MS', 'Arial Rounded MT Bold', monospace;
 }
 
 .example-text {
@@ -571,7 +584,7 @@ export default {
   color: var(--text-muted);
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--border-color);
   line-height: 1.5;
 }
 
@@ -582,6 +595,12 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease-in-out;
+}
+
+.btn-icon:hover {
+  transform: scale(1.1);
 }
 
 .sound-icon,
@@ -596,10 +615,10 @@ export default {
 
 .error-message {
   background: var(--alert-error-bg);
-  border: 1px solid var(--danger-color);
-  border-radius: 8px;
+  border: 1px solid #FFB6C1;
+  border-radius: 16px;
   padding: 16px;
-  color: var(--danger-color);
+  color: #E57373;
   margin-bottom: 20px;
   text-align: center;
 }
@@ -625,16 +644,15 @@ export default {
   margin-top: 40px;
 }
 
-/* 响应式设计 */
 @media (max-width: 768px) {
   .search-controls {
     flex-direction: column;
   }
-  
+
   .results-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .word-header {
     flex-wrap: wrap;
     gap: 10px;
@@ -645,11 +663,11 @@ export default {
   .phonetic-container {
     padding: 10px;
   }
-  
+
   .page-title {
     font-size: 28px;
   }
-  
+
   .search-section {
     padding: 20px;
   }

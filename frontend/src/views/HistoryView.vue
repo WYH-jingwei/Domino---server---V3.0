@@ -269,7 +269,7 @@ export default {
   text-align: center;
   margin-bottom: 10px;
   color: var(--text-light);
-  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  background: linear-gradient(135deg, #FF7F50, #FFB65F);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -303,8 +303,11 @@ export default {
 
 .history-list {
   padding: 0;
-  border-radius: 12px;
+  border-radius: 20px;
   overflow: hidden;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
 }
 
 .history-item {
@@ -312,8 +315,8 @@ export default {
   justify-content: space-between;
   align-items: center;
   padding: 20px 24px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  transition: background-color 0.3s ease;
+  border-bottom: 1px solid var(--border-color);
+  transition: all 0.3s ease-in-out;
   position: relative;
 }
 
@@ -322,7 +325,7 @@ export default {
 }
 
 .history-item:hover {
-  background: rgba(0, 180, 255, 0.05);
+  background: #FFF5EE;
 }
 
 .history-content {
@@ -359,29 +362,31 @@ export default {
 }
 
 .action-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(16, 24, 39, 0.8);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
   color: var(--text-light);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.3s ease-in-out;
   font-size: 14px;
 }
 
 .action-btn:hover {
-  background: rgba(0, 180, 255, 0.2);
+  background: var(--primary-light);
   border-color: var(--primary-color);
-  transform: translateY(-1px);
+  color: var(--primary-color);
+  transform: scale(1.1);
 }
 
 .delete-btn:hover {
-  background: rgba(255, 87, 87, 0.2);
-  border-color: #FF5757;
+  background: var(--alert-error-bg);
+  border-color: #FFB6C1;
+  color: #E57373;
 }
 
 .empty-history {
@@ -419,7 +424,7 @@ export default {
 .loading-spinner {
   width: 40px;
   height: 40px;
-  border: 3px solid rgba(0, 180, 255, 0.3);
+  border: 3px solid rgba(255,127,80,0.3);
   border-top-color: var(--primary-color);
   border-radius: 50%;
   margin: 0 auto 20px;
@@ -441,11 +446,10 @@ export default {
   right: 20px;
   background: var(--alert-success-bg);
   border: 1px solid var(--accent-color);
-  border-radius: 8px;
+  border-radius: 16px;
   padding: 16px 24px;
-  color: var(--accent-color);
+  color: #4CAF50;
   font-size: 14px;
-  backdrop-filter: blur(10px);
   z-index: 1000;
   animation: slideIn 0.3s ease-out;
 }
@@ -461,7 +465,6 @@ export default {
   }
 }
 
-/* 响应式设计 */
 @media (max-width: 640px) {
   .history-header {
     flex-direction: column;

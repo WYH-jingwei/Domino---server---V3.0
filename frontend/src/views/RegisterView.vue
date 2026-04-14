@@ -1,6 +1,17 @@
 <template>
   <div class="register-container">
+    <div class="cute-bg-decorations">
+      <span class="bg-decoration" style="top: 10%; left: 5%;">🌟</span>
+      <span class="bg-decoration" style="top: 20%; right: 10%;">⭐</span>
+      <span class="bg-decoration" style="bottom: 15%; left: 15%;">✨</span>
+      <span class="bg-decoration" style="bottom: 25%; right: 20%;">🌈</span>
+    </div>
     <div class="register-box tech-card">
+      <div class="register-header-decorations">
+        <span class="register-icon">🎉</span>
+        <span class="register-icon">🎈</span>
+        <span class="register-icon">✨</span>
+      </div>
       <h2 class="register-title">用户注册</h2>
       <form @submit.prevent="handleRegister" class="register-form">
         <div class="form-group">
@@ -151,6 +162,53 @@ export default {
 </script>
 
 <style scoped>
+.cute-bg-decorations {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bg-decoration {
+  position: absolute;
+  font-size: 30px;
+  opacity: 0.6;
+  animation: float 3s ease-in-out infinite;
+}
+
+.bg-decoration:nth-child(2) { animation-delay: 0.5s; }
+.bg-decoration:nth-child(3) { animation-delay: 1s; }
+.bg-decoration:nth-child(4) { animation-delay: 1.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+.register-header-decorations {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.register-icon {
+  font-size: 24px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.register-icon:nth-child(2) { animation-delay: 0.3s; }
+.register-icon:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
 .register-container {
   min-height: calc(100vh - 150px);
   display: flex;
@@ -159,40 +217,54 @@ export default {
   align-items: center;
   padding: 40px 20px;
   position: relative;
+  background: linear-gradient(180deg, rgba(255,240,245,0.4) 0%, rgba(240,255,250,0.4) 100%);
+  border-radius: 24px;
+  margin: 20px 0;
 }
 
 .register-container::before {
   content: '';
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(0, 229, 255, 0.05) 0%, transparent 70%);
-  border-radius: 50%;
-  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    url("data:image/svg+xml,%3Csvg width='75' height='75' viewBox='0 0 75 75' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cpath d='M37.5 0 L75 37.5 L37.5 75 L0 37.5 Z' fill='%2390EE90' fill-opacity='0.06'/%3E%3Ccircle cx='18.75' cy='18.75' r='10' fill='%23FFD700' fill-opacity='0.08'/%3E%3Ccircle cx='56.25' cy='56.25' r='10' fill='%23DDA0DD' fill-opacity='0.08'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+.register-container::after {
+  content: '🎁 🎀 🌸';
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-size: 26px;
+  opacity: 0.15;
+  letter-spacing: 12px;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .register-box {
-    width: 100%;
-    max-width: 450px;
-    background: var(--card-bg);
-    backdrop-filter: blur(20px);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 40px;
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
-    position: relative;
-    overflow: hidden;
-    transition: all 0.3s ease;
-  }
+  width: 100%;
+  max-width: 450px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+}
 
-  .register-box:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 56px rgba(0, 180, 255, 0.25);
-    border-color: var(--primary-color);
-  }
+.register-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(255,127,80,0.15);
+  border-color: rgba(255,127,80,0.3);
+}
 
 .register-box::after {
   content: '';
@@ -201,7 +273,7 @@ export default {
   left: 0;
   width: 100%;
   height: 4px;
-  background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+  background: linear-gradient(90deg, #FFB65F, #FF7F50);
 }
 
 .register-title {
@@ -210,10 +282,6 @@ export default {
   text-align: center;
   margin-bottom: 30px;
   color: var(--text-light);
-  background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 .register-form {
@@ -235,7 +303,7 @@ export default {
 }
 
 .error-tip {
-  color: #ff4d4f;
+  color: #E57373;
   font-size: 14px;
   text-align: center;
   margin-top: -10px;
@@ -249,13 +317,13 @@ export default {
 
 .login-link {
   font-size: 14px;
-  color: var(--secondary-color);
+  color: var(--primary-color);
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
 .login-link:hover {
-  color: var(--primary-color);
+  color: var(--primary-dark);
   text-decoration: underline;
 }
 
@@ -274,16 +342,16 @@ export default {
   max-width: 400px;
 }
 
-/* 响应式设计 */
 @media (max-width: 480px) {
   .register-box {
     padding: 30px 20px;
+    border-radius: 20px;
   }
-  
+
   .register-title {
     font-size: 24px;
   }
-  
+
   .register-container {
     padding: 20px;
     min-height: calc(100vh - 100px);

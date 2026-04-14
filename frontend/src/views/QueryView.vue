@@ -1,6 +1,11 @@
 <!-- src/views/QueryView.vue -->
 <template>
   <div class="query-container">
+    <div class="page-header-decorations">
+      <span class="header-icon">📚</span>
+      <span class="header-icon">✏️</span>
+      <span class="header-icon">🎓</span>
+    </div>
     <h2 class="page-title">英语音标批量查询</h2>
 
     <!-- 单词输入区域 -->
@@ -552,21 +557,90 @@ const exportResults = () => {
 </script>
 
 <style scoped>
+.page-header-decorations {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.header-icon {
+  font-size: 28px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.header-icon:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.header-icon:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
 .query-container {
-  background: var(--card-bg);
-  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255,248,240,0.6) 0%, rgba(240,255,240,0.6) 100%);
+  border-radius: 20px;
   padding: 30px;
-  backdrop-filter: blur(10px);
   border: 1px solid var(--border-color);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.query-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FFD700' fill-opacity='0.1'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3C/g%3E%3Ccircle cx='15' cy='15' r='8' fill='%2390EE90' fill-opacity='0.08'/%3E%3Ccircle cx='45' cy='45' r='8' fill='%2387CEEB' fill-opacity='0.08'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+.query-container::after {
+  content: '🔍 📝 ✅';
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  font-size: 24px;
+  opacity: 0.12;
+  letter-spacing: 10px;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .page-title {
-  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  background: linear-gradient(135deg, #FF7F50, #FFB65F);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   margin-bottom: 20px;
   font-size: 24px;
+  text-align: center;
+  position: relative;
+}
+
+.page-title::after {
+  content: '🌟';
+  position: absolute;
+  top: -10px;
+  right: -30px;
+  font-size: 20px;
+  animation: wiggle 2s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
 }
 
 .input-section {
@@ -576,36 +650,46 @@ const exportResults = () => {
 .word-input {
   width: 100%;
   padding: 12px;
-  border-radius: 8px;
+  border-radius: 16px;
   border: 1px solid var(--border-color);
   background: var(--input-bg);
   color: var(--text-light);
   font-size: 16px;
   resize: vertical;
   min-height: 200px;
-  font-family: 'Courier New', monospace;
+  font-family: 'VAG Rounded', 'Comic Sans MS', 'Arial Rounded MT Bold', monospace;
+  transition: all 0.3s ease-in-out;
+}
+
+.word-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(255,127,80,0.15);
 }
 
 .file-upload-container {
   margin-bottom: 20px;
-  padding: 15px;
-  background: var(--card-bg);
-  border-radius: 8px;
+  padding: 16px;
+  background: #FFF8F0;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
 }
 
 .file-upload-label {
   cursor: pointer;
-  padding: 8px 16px;
-  background: var(--primary-color);
-  color: var(--text-light);
-  border-radius: 4px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #FF7F50, #FFB65F);
+  color: white;
+  border-radius: 24px;
   display: inline-block;
   margin: 10px 0;
-  transition: background 0.3s ease;
+  transition: all 0.3s ease-in-out;
+  font-weight: 500;
 }
 
 .file-upload-label:hover {
-  background: var(--primary-hover);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(255,127,80,0.3);
 }
 
 .file-name {
@@ -614,7 +698,7 @@ const exportResults = () => {
   margin: 10px 0;
   padding: 5px 10px;
   background: var(--primary-light);
-  border-radius: 4px;
+  border-radius: 12px;
   display: inline-block;
 }
 
@@ -624,82 +708,114 @@ const exportResults = () => {
 }
 
 .error-tip {
-  color: var(--danger-color);
+  color: #E57373;
   font-size: 14px;
   padding: 8px;
   background: var(--alert-error-bg);
-  border-radius: 8px;
+  border-radius: 12px;
   margin-bottom: 10px;
   text-align: center;
 }
 
 .success-tip {
-  color: var(--accent-color);
+  color: #4CAF50;
   font-size: 14px;
   padding: 8px;
   background: var(--alert-success-bg);
-  border-radius: 8px;
+  border-radius: 12px;
   margin-bottom: 10px;
   text-align: center;
 }
 
 .button-group {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   margin-bottom: 20px;
   flex-wrap: wrap;
 }
 
 .btn {
-  padding: 10px 20px;
+  padding: 12px 24px;
   border: none;
-  border-radius: 6px;
+  border-radius: 24px;
   cursor: pointer;
   font-size: 16px;
-  transition: all 0.3s ease;
+  transition: all 0.3s ease-in-out;
   min-width: 120px;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+  width: 300px;
+  height: 300px;
 }
 
 .primary-btn {
-  background: var(--primary-color);
-  color: var(--text-light);
+  background: linear-gradient(135deg, #FF7F50, #FFB65F);
+  color: white;
+  box-shadow: 0 4px 8px rgba(255,127,80,0.2);
 }
 
 .primary-btn:hover {
-  background: var(--primary-hover);
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 16px rgba(255,127,80,0.3);
+}
+
+.primary-btn:active {
+  transform: translateY(-1px) scale(0.98);
 }
 
 .primary-btn:disabled {
   background: var(--disabled-bg);
+  color: var(--text-muted);
   cursor: not-allowed;
   transform: none;
+  box-shadow: none;
 }
 
 .info-btn {
-  background: var(--info-color);
+  background: white;
   color: var(--text-light);
+  border: 2px solid var(--border-color);
 }
 
 .info-btn:hover {
-  background: var(--info-hover);
-  transform: translateY(-2px);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  transform: scale(1.05);
 }
 
 .success-btn {
-  background: var(--secondary-color);
-  color: var(--text-light);
+  background: linear-gradient(135deg, #66BB6A, #90EE90);
+  color: white;
 }
 
 .success-btn:hover {
-  background: var(--secondary-hover);
-  transform: translateY(-2px);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(102,187,106,0.3);
 }
 
 .success-btn:disabled {
   background: var(--disabled-bg);
+  color: var(--text-muted);
   cursor: not-allowed;
   transform: none;
+  box-shadow: none;
 }
 
 .results-container {
@@ -723,7 +839,7 @@ const exportResults = () => {
   width: 100%;
   border-collapse: collapse;
   background: var(--card-bg);
-  border-radius: 8px;
+  border-radius: 20px;
   overflow: hidden;
   margin-bottom: 20px;
 }
@@ -735,13 +851,13 @@ const exportResults = () => {
 }
 
 .results-table th {
-  background: var(--primary-light);
+  background: #FFF8F0;
   font-weight: 600;
   color: var(--text-light);
 }
 
 .results-table tr:hover {
-  background: var(--hover-bg);
+  background: #FFF5EE;
 }
 
 .results-table tr.not-found {
@@ -751,11 +867,12 @@ const exportResults = () => {
 .word-cell {
   font-weight: 600;
   color: var(--text-light);
+  font-family: 'VAG Rounded', 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
 }
 
 .phonetic-cell {
-  font-family: 'Courier New', monospace;
-  color: var(--primary-color);
+  font-family: 'VAG Rounded', 'Comic Sans MS', 'Arial Rounded MT Bold', monospace;
+  color: var(--secondary-color);
   font-size: 14px;
 }
 
@@ -780,14 +897,17 @@ const exportResults = () => {
 .play-btn {
   background: none;
   border: none;
-  color: var(--secondary-color);
+  color: var(--accent-color);
   cursor: pointer;
   font-size: 14px;
   padding: 2px 6px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
 }
 
 .play-btn:hover {
   transform: scale(1.1);
+  background: var(--alert-success-bg);
 }
 
 .no-phonetic {
@@ -808,19 +928,19 @@ const exportResults = () => {
 
 .status-cell .status {
   font-size: 12px;
-  padding: 2px 8px;
-  border-radius: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
   font-weight: 500;
 }
 
 .status.success {
   background: var(--alert-success-bg);
-  color: var(--accent-color);
+  color: #4CAF50;
 }
 
 .status.failed {
   background: var(--alert-error-bg);
-  color: var(--danger-color);
+  color: #E57373;
 }
 
 .action-cell {
@@ -830,12 +950,18 @@ const exportResults = () => {
 
 .retry-btn {
   font-size: 12px;
-  padding: 4px 10px;
+  padding: 6px 14px;
   cursor: pointer;
-  border-radius: 6px;
-  border: 1px solid var(--primary-color);
+  border-radius: 20px;
+  border: 2px solid var(--primary-color);
   background: transparent;
   color: var(--primary-color);
+  transition: all 0.3s ease-in-out;
+}
+
+.retry-btn:hover {
+  background: var(--primary-light);
+  transform: scale(1.05);
 }
 
 .retry-btn:disabled {
@@ -857,7 +983,7 @@ const exportResults = () => {
 }
 
 .favorite-btn.active {
-  color: var(--accent-color);
+  color: #FFD700;
 }
 
 .favorite-btn:hover {
@@ -869,9 +995,10 @@ const exportResults = () => {
   gap: 20px;
   justify-content: center;
   margin-top: 20px;
-  padding: 15px;
-  background: var(--card-bg);
-  border-radius: 8px;
+  padding: 16px;
+  background: #FFF8F0;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
 }
 
 .stat-item {
@@ -892,11 +1019,11 @@ const exportResults = () => {
 }
 
 .stat-value.success {
-  color: var(--accent-color);
+  color: #4CAF50;
 }
 
 .stat-value.failed {
-  color: var(--danger-color);
+  color: #E57373;
 }
 
 .stat-value.total {
@@ -906,6 +1033,7 @@ const exportResults = () => {
 @media (max-width: 768px) {
   .query-container {
     padding: 20px;
+    border-radius: 16px;
   }
 
   .results-table {

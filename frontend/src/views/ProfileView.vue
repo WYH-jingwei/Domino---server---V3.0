@@ -560,6 +560,10 @@ export default {
   padding: 20px;
   max-width: 1000px;
   margin: 0 auto;
+  background: var(--card-bg);
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
 }
 
 .page-title {
@@ -568,7 +572,7 @@ export default {
   text-align: center;
   margin-bottom: 10px;
   color: var(--text-light);
-  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  background: linear-gradient(135deg, #FF7F50, #FFB65F);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -644,7 +648,7 @@ export default {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  background: linear-gradient(135deg, #FF7F50, #FFB65F);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -652,6 +656,7 @@ export default {
   font-weight: 700;
   color: var(--text-light);
   margin: 0 auto 24px;
+  box-shadow: 0 4px 12px rgba(255,127,80,0.25);
 }
 
 .user-details {
@@ -689,15 +694,18 @@ export default {
 
 .stat-card {
   background: var(--card-bg);
-  border-radius: 8px;
+  border-radius: 20px;
   padding: 16px;
   text-align: center;
-  transition: transform 0.3s ease;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  transition: all 0.3s ease-in-out;
 }
 
 .stat-card:hover {
-  transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(255,127,80,0.15);
+  border-color: rgba(255,127,80,0.3);
 }
 
 .stat-number {
@@ -806,7 +814,7 @@ input:checked + .toggle-slider:before {
   gap: 8px;
   background: rgba(255, 255, 255, 0.1);
   padding: 4px;
-  border-radius: 8px;
+  border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
@@ -817,23 +825,24 @@ input:checked + .toggle-slider:before {
   justify-content: center;
   padding: 8px 12px;
   border: none;
-  border-radius: 6px;
+  border-radius: 12px;
   background: transparent;
   color: var(--text-light);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.3s ease-in-out;
   font-size: 12px;
   min-width: 70px;
 }
 
 .theme-option:hover {
-  background: rgba(0, 180, 255, 0.1);
+  background: rgba(255, 127, 80, 0.1);
+  transform: scale(1.05);
 }
 
 .theme-option.active {
-  background: linear-gradient(45deg, var(--primary-color), var(--primary-dark));
+  background: linear-gradient(135deg, #FF7F50, #FFB65F);
   color: var(--text-light);
-  box-shadow: var(--border-glow);
+  box-shadow: 0 4px 12px rgba(255,127,80,0.25);
 }
 
 .theme-icon {
@@ -850,10 +859,10 @@ input:checked + .toggle-slider:before {
 .theme-badge {
   font-size: 12px;
   padding: 4px 12px;
-  border-radius: 12px;
-  background: rgba(0, 180, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 127, 80, 0.1);
   color: var(--primary-color);
-  border: 1px solid rgba(0, 180, 255, 0.3);
+  border: 1px solid rgba(255, 127, 80, 0.3);
 }
 
 .data-options {
@@ -864,13 +873,17 @@ input:checked + .toggle-slider:before {
 
 .btn-danger {
   background: var(--alert-danger-bg);
-  color: var(--danger-color);
-  border-color: var(--border-color);
+  color: #E57373;
+  border-color: #FFB6C1;
+  border-radius: 24px;
+  border-width: 2px;
 }
 
 .btn-danger:hover {
-  background: rgba(255, 87, 87, 0.2);
-  border-color: var(--danger-color);
+  background: #FFB6C1;
+  color: white;
+  border-color: #FFB6C1;
+  transform: scale(1.05);
 }
 
 .w-full {
@@ -882,7 +895,7 @@ input:checked + .toggle-slider:before {
   position: fixed;
   top: 20px;
   right: 20px;
-  border-radius: 8px;
+  border-radius: 20px;
   padding: 16px 24px;
   font-size: 14px;
   backdrop-filter: blur(10px);
@@ -898,8 +911,8 @@ input:checked + .toggle-slider:before {
 
 .error-message {
   background: var(--alert-error-bg);
-  border: 1px solid var(--danger-color);
-  color: var(--danger-color);
+  border: 1px solid #FFB6C1;
+  color: #E57373;
 }
 
 @keyframes slideIn {
@@ -927,6 +940,7 @@ input:checked + .toggle-slider:before {
 @media (max-width: 480px) {
   .profile-container {
     padding: 10px;
+    border-radius: 16px;
   }
   
   .page-title {

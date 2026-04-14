@@ -450,13 +450,17 @@ const createDefaultAnimation = () => {
 
 .page-header h1 {
   font-size: 28px;
-  color: #333;
+  color: var(--text-light);
   margin-bottom: 10px;
+  background: linear-gradient(135deg, #FF7F50, #FFB65F);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .page-header p {
   font-size: 14px;
-  color: #666;
+  color: var(--text-muted);
 }
 
 .upload-section {
@@ -464,7 +468,9 @@ const createDefaultAnimation = () => {
 }
 
 .upload-card {
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
 }
 
 .card-header {
@@ -481,23 +487,23 @@ const createDefaultAnimation = () => {
 
 .el-icon--upload {
   font-size: 67px;
-  color: #409eff;
+  color: var(--primary-color);
   margin-bottom: 16px;
 }
 
 .el-upload__text {
   font-size: 14px;
-  color: #606266;
+  color: var(--text-light);
 }
 
 .el-upload__text em {
-  color: #409eff;
+  color: var(--primary-color);
   font-style: normal;
 }
 
 .el-upload__tip {
   font-size: 12px;
-  color: #909399;
+  color: var(--text-muted);
   margin-top: 7px;
 }
 
@@ -509,9 +515,10 @@ const createDefaultAnimation = () => {
 
 .progress-section {
   margin-top: 20px;
-  padding: 15px;
-  background-color: #f5f7fa;
-  border-radius: 4px;
+  padding: 16px;
+  background-color: #FFF8F0;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
 }
 
 .progress-info {
@@ -520,11 +527,11 @@ const createDefaultAnimation = () => {
   align-items: center;
   margin-top: 10px;
   font-size: 14px;
-  color: #606266;
+  color: var(--text-light);
 }
 
 .time-remaining {
-  color: #409eff;
+  color: var(--primary-color);
   font-weight: 500;
 }
 
@@ -533,7 +540,9 @@ const createDefaultAnimation = () => {
 }
 
 .preview-card {
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
   height: 100%;
 }
 </style>

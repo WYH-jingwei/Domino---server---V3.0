@@ -1,6 +1,17 @@
 <template>
   <div class="login-container">
+    <div class="cute-bg-decorations">
+      <span class="bg-decoration" style="top: 10%; left: 5%;">🌟</span>
+      <span class="bg-decoration" style="top: 20%; right: 10%;">⭐</span>
+      <span class="bg-decoration" style="bottom: 15%; left: 15%;">✨</span>
+      <span class="bg-decoration" style="bottom: 25%; right: 20%;">🌈</span>
+    </div>
     <div class="login-box tech-card">
+      <div class="login-header-decorations">
+        <span class="login-icon">🎓</span>
+        <span class="login-icon">📚</span>
+        <span class="login-icon">✏️</span>
+      </div>
       <h2 class="login-title">用户登录</h2>
       <form @submit.prevent="handleLogin" class="login-form">
         <div class="form-group">
@@ -113,47 +124,121 @@ export default {
 </script>
 
 <style scoped>
+.cute-bg-decorations {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bg-decoration {
+  position: absolute;
+  font-size: 30px;
+  opacity: 0.6;
+  animation: float 3s ease-in-out infinite;
+}
+
+.bg-decoration:nth-child(2) { animation-delay: 0.5s; }
+.bg-decoration:nth-child(3) { animation-delay: 1s; }
+.bg-decoration:nth-child(4) { animation-delay: 1.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+.login-header-decorations {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.login-icon {
+  font-size: 24px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.login-icon:nth-child(2) { animation-delay: 0.3s; }
+.login-icon:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
 .login-container {
-  min-height: calc(100vh - 150px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  padding: 40px 20px;
+  justify-content: center;
+  min-height: calc(100vh - 150px);
+  padding: 20px;
   position: relative;
+  background: linear-gradient(180deg, rgba(255,245,247,0.4) 0%, rgba(255,250,240,0.4) 100%);
+  border-radius: 24px;
+  margin: 20px 0;
 }
 
 .login-container::before {
   content: '';
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(0, 180, 255, 0.05) 0%, transparent 70%);
-  border-radius: 50%;
-  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    url("data:image/svg+xml,%3Csvg width='70' height='70' viewBox='0 0 70 70' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cpath d='M35 0 L70 35 L35 70 L0 35 Z' fill='%23DDA0DD' fill-opacity='0.06'/%3E%3Ccircle cx='17.5' cy='17.5' r='10' fill='%23FFB6C1' fill-opacity='0.08'/%3E%3Ccircle cx='52.5' cy='52.5' r='10' fill='%2387CEEB' fill-opacity='0.08'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+.login-container::after {
+  content: '💝 🔑 🎉';
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 26px;
+  opacity: 0.15;
+  letter-spacing: 12px;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .login-box {
   width: 100%;
   max-width: 400px;
   background: var(--card-bg);
-  backdrop-filter: blur(20px);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: 24px;
   padding: 40px;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
   position: relative;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: all 0.3s ease-in-out;
+  z-index: 1;
+}
+
+.login-box::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255,182,193,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
 .login-box:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 56px rgba(0, 180, 255, 0.25);
-  border-color: var(--primary-color);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(255,127,80,0.15);
+  border-color: rgba(255,127,80,0.3);
 }
 
 .login-box::after {
@@ -163,7 +248,7 @@ export default {
   left: 0;
   width: 100%;
   height: 4px;
-  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  background: linear-gradient(90deg, #FF7F50, #FFB65F);
 }
 
 .login-title {
@@ -172,10 +257,6 @@ export default {
   text-align: center;
   margin-bottom: 30px;
   color: var(--text-light);
-  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 .login-form {
@@ -196,14 +277,13 @@ export default {
   color: var(--text-light);
 }
 
-/* 新增错误提示样式 */
 .error-tip {
-  color: var(--danger-color);
+  color: #E57373;
   font-size: 14px;
   text-align: center;
   padding: 8px;
   background: var(--alert-error-bg);
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 .form-options {
@@ -220,7 +300,7 @@ export default {
 }
 
 .register-link:hover {
-  color: var(--secondary-color);
+  color: var(--primary-dark);
   text-decoration: underline;
 }
 
@@ -238,10 +318,10 @@ export default {
   color: var(--text-muted);
 }
 
-/* 响应式设计 */
 @media (max-width: 480px) {
   .login-box {
     padding: 30px 20px;
+    border-radius: 20px;
   }
 
   .login-title {

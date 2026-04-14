@@ -85,61 +85,84 @@ async function poll() {
 }
 .page-title {
   margin: 0 0 8px;
-  color: var(--text-light, #e8f4ff);
+  color: var(--text-light);
+  background: linear-gradient(135deg, #FF7F50, #FFB65F);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 .muted {
-  color: var(--text-muted, #8aa4c0);
+  color: var(--text-muted);
   font-size: 0.9rem;
   margin-bottom: 16px;
 }
 .lbl {
   display: block;
   margin-bottom: 6px;
-  color: var(--text-muted, #8aa4c0);
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
 .inp {
   width: 100%;
-  padding: 10px 12px;
-  border-radius: 8px;
-  border: 1px solid rgba(0, 180, 255, 0.3);
-  background: rgba(10, 25, 41, 0.8);
-  color: var(--text-light, #fff);
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  background: var(--input-bg);
+  color: var(--text-light);
   margin-bottom: 12px;
   box-sizing: border-box;
+  transition: all 0.3s ease-in-out;
+}
+.inp:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(255,127,80,0.15);
 }
 .primary,
 .secondary {
-  padding: 8px 16px;
-  border-radius: 8px;
+  padding: 10px 20px;
+  border-radius: 24px;
   border: none;
   cursor: pointer;
   margin-right: 8px;
   margin-top: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease-in-out;
 }
 .primary {
-  background: linear-gradient(90deg, #00b4ff, #7c3aed);
-  color: #fff;
+  background: linear-gradient(135deg, #FF7F50, #FFB65F);
+  color: white;
+}
+.primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(255,127,80,0.3);
 }
 .secondary {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--text-light, #fff);
+  background: var(--card-bg);
+  color: var(--text-light);
+  border: 2px solid var(--border-color);
+}
+.secondary:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  transform: scale(1.05);
 }
 .job {
   margin-top: 16px;
-  color: var(--text-muted, #8aa4c0);
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 .result {
   margin-top: 20px;
-  padding: 16px;
-  border-radius: 10px;
-  background: rgba(15, 40, 65, 0.6);
-  border: 1px solid rgba(0, 180, 255, 0.2);
-  color: var(--text-light, #e8f4ff);
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  color: var(--text-light);
 }
 .err {
-  color: #f87171;
+  color: #E57373;
   margin-top: 12px;
 }
 </style>

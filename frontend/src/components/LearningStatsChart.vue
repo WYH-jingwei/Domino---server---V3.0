@@ -486,11 +486,11 @@ export default {
 }
 
 .chart-container {
-  background-color: rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
+  background-color: var(--card-bg);
+  border-radius: 20px;
   padding: 24px;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
   margin: 0 auto;
   width: 100%;
   max-width: 100%;
@@ -519,22 +519,19 @@ export default {
   .learning-stats-chart {
     flex-direction: column;
   }
-  
+
   .chart-container {
     max-width: 100%;
   }
-  
-  /* 确保所有图表在容器中居中 */
+
   .chart-item {
     margin: 0 auto;
   }
-  
-  /* 饼图保持合适大小并居中 */
+
   .pie-chart {
     max-width: 600px;
   }
-  
-  /* 柱状图和折线图完全适应页面宽度 */
+
   .bar-chart,
   .line-chart {
     max-width: 100%;

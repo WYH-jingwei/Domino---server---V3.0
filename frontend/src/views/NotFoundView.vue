@@ -84,26 +84,12 @@ export default {
   padding: 40px 20px;
   text-align: center;
   position: relative;
-  background: linear-gradient(135deg, rgba(10, 25, 41, 0.9) 0%, rgba(16, 24, 39, 0.95) 100%);
-}
-
-.not-found-container::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(0, 180, 255, 0.05) 0%, transparent 70%);
-  border-radius: 50%;
-  z-index: -1;
 }
 
 .error-code {
   font-size: 120px;
   font-weight: 800;
-  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  background: linear-gradient(135deg, #FF7F50, #FFB65F);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -154,11 +140,11 @@ export default {
   max-width: 500px;
   width: 100%;
   margin-bottom: 40px;
-  background: rgba(16, 24, 39, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
   padding: 24px;
-  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
 }
 
 .suggestions-title {
@@ -180,19 +166,20 @@ export default {
   justify-content: center;
   gap: 8px;
   padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  background: rgba(16, 24, 39, 0.5);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--card-bg);
   color: var(--text-light);
   text-decoration: none;
   font-size: 14px;
-  transition: all 0.3s ease;
+  transition: all 0.3s ease-in-out;
 }
 
 .suggestion-link:hover {
-  background: rgba(0, 180, 255, 0.1);
+  background: var(--primary-light);
   border-color: var(--primary-color);
-  transform: translateY(-2px);
+  color: var(--primary-color);
+  transform: scale(1.05);
 }
 
 .tech-details {
@@ -212,26 +199,25 @@ export default {
   margin: 0;
 }
 
-/* 响应式设计 */
 @media (max-width: 768px) {
   .error-code {
     font-size: 100px;
   }
-  
+
   .error-title {
     font-size: 28px;
   }
-  
+
   .error-actions {
     flex-direction: column;
     width: 100%;
     max-width: 300px;
   }
-  
+
   .suggestion-links {
     grid-template-columns: 1fr 1fr;
   }
-  
+
   .tech-details {
     flex-direction: column;
     gap: 8px;
@@ -244,31 +230,32 @@ export default {
     padding: 20px 10px;
     min-height: calc(100vh - 100px);
   }
-  
+
   .error-code {
     font-size: 80px;
   }
-  
+
   .error-title {
     font-size: 24px;
   }
-  
+
   .error-message {
     font-size: 16px;
   }
-  
+
   .error-image {
     font-size: 60px;
   }
-  
+
   .suggestions {
     padding: 16px;
+    border-radius: 16px;
   }
-  
+
   .suggestion-links {
     grid-template-columns: 1fr;
   }
-  
+
   .tech-details {
     display: none;
   }

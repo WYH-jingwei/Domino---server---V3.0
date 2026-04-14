@@ -77,15 +77,19 @@ onMounted(load)
 .page-title {
   margin: 0 0 8px;
   font-size: 1.5rem;
-  color: var(--text-light, #e8f4ff);
+  color: var(--text-light);
+  background: linear-gradient(135deg, #FF7F50, #FFB65F);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 .hint,
 .muted {
-  color: var(--text-muted, #8aa4c0);
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 .err {
-  color: #f87171;
+  color: #E57373;
 }
 .card-list {
   list-style: none;
@@ -97,36 +101,56 @@ onMounted(load)
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 12px 16px;
-  margin-bottom: 10px;
-  border-radius: 10px;
-  background: rgba(15, 40, 65, 0.6);
-  border: 1px solid rgba(0, 180, 255, 0.2);
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  border-radius: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  transition: all 0.3s ease-in-out;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(255,127,80,0.15);
+  border-color: rgba(255,127,80,0.3);
 }
 .w {
   font-weight: 600;
-  color: var(--text-light, #fff);
+  color: var(--text-light);
   min-width: 100px;
+  font-family: 'VAG Rounded', 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
 }
 .d {
   flex: 1;
-  color: var(--text-muted, #8aa4c0);
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
 .btn-ok,
 .btn-bad {
-  padding: 6px 12px;
-  border-radius: 6px;
+  padding: 8px 16px;
+  border-radius: 20px;
   border: none;
   cursor: pointer;
   font-size: 0.85rem;
+  transition: all 0.3s ease-in-out;
+  font-weight: 500;
 }
 .btn-ok {
-  background: rgba(34, 197, 94, 0.25);
-  color: #4ade80;
+  background: var(--alert-success-bg);
+  color: #4CAF50;
+}
+.btn-ok:hover {
+  background: #90EE90;
+  color: white;
+  transform: scale(1.05);
 }
 .btn-bad {
-  background: rgba(248, 113, 113, 0.2);
-  color: #fca5a5;
+  background: var(--alert-error-bg);
+  color: #E57373;
+}
+.btn-bad:hover {
+  background: #FFB6C1;
+  color: white;
+  transform: scale(1.05);
 }
 </style>

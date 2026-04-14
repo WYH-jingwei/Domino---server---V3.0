@@ -402,7 +402,7 @@ export default {
   text-align: center;
   margin-bottom: 10px;
   color: var(--text-light);
-  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  background: linear-gradient(135deg, #FF7F50, #FFB65F);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -431,34 +431,32 @@ export default {
   font-size: 14px;
 }
 
-/* 列表容器 */
 .favorites-list {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-/* 横向条状卡片 */
 .favorite-row {
   display: flex;
-  align-items: flex-start; /* 允许高度扩展 */
+  align-items: flex-start;
   justify-content: space-between;
   padding: 16px 24px;
   background: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
-  transition: all 0.3s ease;
+  border-radius: 20px;
+  transition: all 0.3s ease-in-out;
   position: relative;
   overflow: hidden;
   flex-wrap: wrap;
   gap: 16px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
 }
 
 .favorite-row:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-  border-color: var(--primary-color);
-  background: var(--hover-bg);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(255,127,80,0.15);
+  border-color: rgba(255,127,80,0.3);
 }
 
 .favorite-row::before {
@@ -468,7 +466,7 @@ export default {
   top: 0;
   bottom: 0;
   width: 4px;
-  background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+  background: linear-gradient(to bottom, #FF7F50, #FFB65F);
   opacity: 0.7;
 }
 
@@ -509,6 +507,7 @@ export default {
   font-size: 20px;
   font-weight: 700;
   color: var(--text-light);
+  font-family: 'VAG Rounded', 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
 }
 
 .phonetics-display {
@@ -517,8 +516,8 @@ export default {
 }
 
 .word-phonetic {
-    font-family: 'Courier New', monospace;
-    color: var(--primary-color);
+    font-family: 'VAG Rounded', 'Comic Sans MS', 'Arial Rounded MT Bold', monospace;
+    color: var(--secondary-color);
     font-size: 14px;
 }
 
@@ -537,7 +536,7 @@ export default {
 
 .def-label {
     font-weight: bold;
-    color: var(--secondary-color);
+    color: var(--primary-color);
     margin-right: 4px;
     font-size: 12px;
 }
@@ -597,18 +596,18 @@ export default {
 }
 
 .icon-btn:hover {
-  background: var(--hover-bg);
-  color: var(--text-light);
+  background: var(--primary-light);
+  color: var(--primary-color);
   transform: scale(1.1);
 }
 
 .delete-btn {
-  color: #ff4d4f;
+  color: #E57373;
 }
 
 .delete-btn:hover {
-  background: rgba(255, 77, 79, 0.1);
-  color: #ff7875;
+  background: var(--alert-error-bg);
+  color: #E57373;
 }
 
 .empty-favorites {
@@ -644,11 +643,10 @@ export default {
   right: 20px;
   background: var(--alert-success-bg);
   border: 1px solid var(--accent-color);
-  border-radius: 8px;
+  border-radius: 16px;
   padding: 16px 24px;
-  color: var(--accent-color);
+  color: #4CAF50;
   font-size: 14px;
-  backdrop-filter: blur(10px);
   z-index: 1000;
   animation: slideIn 0.3s ease-out;
 }
@@ -668,6 +666,7 @@ export default {
     flex-direction: column;
     align-items: flex-start;
     padding: 16px;
+    border-radius: 16px;
   }
   
   .row-left {

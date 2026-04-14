@@ -203,10 +203,18 @@ onMounted(() => {
 
 .stat-card {
   background: var(--card-bg);
-  border-radius: 12px;
+  border-radius: 20px;
   padding: 20px;
   text-align: center;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease-in-out;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(255,127,80,0.15);
+  border-color: rgba(255,127,80,0.3);
 }
 
 .stat-title {
@@ -223,9 +231,10 @@ onMounted(() => {
 
 .users-section {
   background: var(--card-bg);
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  border: 1px solid var(--border-color);
 }
 
 .section-header {
@@ -252,34 +261,51 @@ onMounted(() => {
 }
 
 .results-table th {
-  background-color: var(--bg-secondary);
+  background-color: #FFF8F0;
   font-weight: bold;
   color: var(--text-primary);
 }
 
+.results-table tr:hover {
+  background-color: #FFF5EE;
+}
+
 .role-select,
 .status-select {
-  padding: 6px 10px;
+  padding: 8px 12px;
   border: 1px solid var(--border-color);
-  border-radius: 4px;
-  background: var(--bg-primary);
+  border-radius: 16px;
+  background: var(--input-bg);
   color: var(--text-primary);
+  transition: all 0.3s ease-in-out;
+}
+
+.role-select:focus,
+.status-select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(255,127,80,0.15);
 }
 
 .btn {
-  padding: 8px 12px;
+  padding: 8px 16px;
   border: none;
-  border-radius: 4px;
+  border-radius: 20px;
   cursor: pointer;
   font-size: 14px;
+  transition: all 0.3s ease-in-out;
+  font-weight: 500;
 }
 
 .btn-danger {
-  background-color: var(--danger-color);
-  color: white;
+  background-color: var(--alert-error-bg);
+  color: #E57373;
+  border: 2px solid #FFB6C1;
 }
 
 .btn-danger:hover {
-  background-color: #e53935;
+  background-color: #FFB6C1;
+  color: white;
+  transform: scale(1.05);
 }
 </style>
