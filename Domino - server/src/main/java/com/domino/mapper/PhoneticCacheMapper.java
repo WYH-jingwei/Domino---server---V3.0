@@ -30,6 +30,9 @@ public interface PhoneticCacheMapper {
     @Update("UPDATE phonetic_cache SET access_count = access_count + 1, updated_at = #{updatedAt} WHERE word = #{word}")
     int incrementAccessCount(@Param("word") String word, @Param("updatedAt") LocalDateTime updatedAt);
 
+    @Update("UPDATE phonetic_cache SET zh_definition = #{zhDefinition}, updated_at = #{updatedAt} WHERE word = #{word}")
+    int updateZhDefinition(@Param("word") String word, @Param("zhDefinition") String zhDefinition, @Param("updatedAt") LocalDateTime updatedAt);
+
     @Select("SELECT COUNT(*) FROM phonetic_cache")
     int count();
 }

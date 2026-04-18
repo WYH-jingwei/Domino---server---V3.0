@@ -180,6 +180,7 @@
 import { ref, computed, onMounted } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import request from '@/utils/request';
+import { grantUserReward, refreshPoints } from '@/modules/reward/rewardUtils.js';
 
 // 定义后端返回的类型
 interface PhoneticResult {
@@ -228,8 +229,13 @@ onMounted(() => {
   }
   loadFavorites();
   
-  if (route.query.text) {
-    inputWords.value = String(route.query.text);
+  // 支持多种方式获取查询参数（兼容hash模式）
+  const queryText = route.query.text || 
+                    new URLSearchParams(window.location.search).get('text') ||
+                    new URLSearchParams(window.location.hash.split('?')[1] || '').get('text');
+  
+  if (queryText) {
+    inputWords.value = String(queryText);
     searchPhonetic();
   }
 });
@@ -284,7 +290,12 @@ const toggleFavorite = async (item: PhoneticResult) => {
   } else {
     // 添加收藏
     favorites.value.push(lowerWord);
-    showSuccessMessage(`已收藏 ${item.word}`);
+    showSuccessMessage(`已收藏 ${item.word} 🎉`);
+    
+    // 发放奖励
+    grantUserReward('favorite', `fav_${lowerWord}_${Date.now()}`).then(() => {
+      refreshPoints();
+    });
     
     // 保存到后端数据库
     try {
@@ -457,6 +468,12 @@ const searchPhonetic = async () => {
         const successCount = results.value.filter(item => !item.hasError).length;
         const failedCount = results.value.filter(item => item.hasError).length;
         successMessage.value = `查询完成：成功 ${successCount} 个，失败 ${failedCount} 个`;
+        
+        if (successCount > 0) {
+          grantUserReward('query', `query_${Date.now()}`).then(() => {
+            refreshPoints();
+          });
+        }
     } else {
         error.value = response.message || '查询失败';
     }

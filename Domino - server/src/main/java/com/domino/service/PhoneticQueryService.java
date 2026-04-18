@@ -326,7 +326,7 @@ public class PhoneticQueryService {
             if (cached != null) {
                 // 更新访问次数
                 phoneticCacheMapper.incrementAccessCount(word, LocalDateTime.now());
-                
+
                 // 使用缓存数据
                 result.setUkPhonetic(cached.getUkPhonetic());
                 result.setUsPhonetic(cached.getUsPhonetic());
@@ -334,13 +334,32 @@ public class PhoneticQueryService {
                 result.setUkAudio(cached.getUkAudio());
                 result.setUsAudio(cached.getUsAudio());
                 result.setEnDefinition(cached.getEnDefinition());
-                result.setZhDefinition(cached.getZhDefinition());
+                
+                // 优先使用缓存的中文释义，但如果为空或为默认值，则从本地字典重新生成
+                String cachedZhDef = cached.getZhDefinition();
+                if (cachedZhDef == null || cachedZhDef.isEmpty() || "暂无中文释义".equals(cachedZhDef)) {
+                    String newZhDef = generateZhDefinition(word, cached.getEnDefinition());
+                    result.setZhDefinition(newZhDef);
+                    
+                    // 如果生成了新的中文释义，更新到缓存数据库
+                    if (!"暂无中文释义".equals(newZhDef) && (cachedZhDef == null || "暂无中文释义".equals(cachedZhDef))) {
+                        try {
+                            phoneticCacheMapper.updateZhDefinition(word, newZhDef, LocalDateTime.now());
+                            logger.info("已更新单词的中文释义到缓存: {} -> {}", word, newZhDef);
+                        } catch (Exception e) {
+                            logger.warn("更新缓存中文释义失败: {}", word, e);
+                        }
+                    }
+                } else {
+                    result.setZhDefinition(cachedZhDef);
+                }
+                
                 result.setConfidenceScore(cached.getConfidenceScore());
                 result.setSource(cached.getSource());
                 result.setHasError(false);
-                
-                logger.info("单词从缓存查询成功: {} - 英式音标: {}, 美式音标: {}", 
-                    word, result.getUkPhonetic(), result.getUsPhonetic());
+
+                logger.info("单词从缓存查询成功: {} - 英式音标: {}, 美式音标: {}, 中文释义: {}", 
+                    word, result.getUkPhonetic(), result.getUsPhonetic(), result.getZhDefinition());
                 return result;
             }
             

@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class RewardService {
@@ -47,5 +48,14 @@ public class RewardService {
     public List<RewardLedgerRow> listLedger(long userId, int limit) {
         int safeLimit = Math.max(1, Math.min(limit, 200));
         return rewardMapper.listLedger(userId, safeLimit);
+    }
+
+    public List<Map<String, Object>> getLeaderboard(int limit) {
+        int safeLimit = Math.max(1, Math.min(limit, 100));
+        return rewardMapper.getLeaderboard(safeLimit);
+    }
+
+    public Integer getUserRank(Long userId) {
+        return rewardMapper.getUserRank(userId);
     }
 }

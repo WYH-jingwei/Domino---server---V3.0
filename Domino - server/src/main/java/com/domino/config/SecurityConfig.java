@@ -51,8 +51,11 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/v1/srs/today").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/rewards/balance").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/comments").permitAll()
+                        .requestMatchers("/api/v1/quiz/**").permitAll()
                         // 导出功能需要登录
                         .requestMatchers("/api/files/picture-book/export/**", "/api/files/animation/export").permitAll()
+                        // 数据库测试接口（开发环境）
+                        .requestMatchers("/api/admin/db-test/**").permitAll()
                         // 其他所有请求都需要认证
                         .anyRequest().authenticated()
                 )

@@ -196,11 +196,8 @@ export default {
     },
 
     requery(text) {
-      // 导航到搜索页面并传递文本参数
-      this.$router.push({
-        path: '/query',
-        query: { text: text }
-      })
+      // Hash模式下使用完整URL传递参数
+      window.location.href = window.location.origin + window.location.pathname + '#/query?text=' + encodeURIComponent(text);
     },
     
     // 点击历史记录项时的处理

@@ -167,6 +167,39 @@ CREATE TABLE IF NOT EXISTS comments (
 );
 CREATE INDEX IF NOT EXISTS idx_comments_target ON comments(target_type, target_id);
 
+-- 闯关题目表
+CREATE TABLE IF NOT EXISTS quiz_questions (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    question_type VARCHAR(32) NOT NULL,
+    word VARCHAR(100) NOT NULL,
+    uk_phonetic VARCHAR(50) NULL,
+    us_phonetic VARCHAR(50) NULL,
+    correct_answer VARCHAR(100) NOT NULL,
+    option_a VARCHAR(100) NOT NULL,
+    option_b VARCHAR(100) NOT NULL,
+    option_c VARCHAR(100) NULL,
+    option_d VARCHAR(100) NULL,
+    difficulty INT DEFAULT 1,
+    points_reward INT DEFAULT 10
+);
+CREATE INDEX IF NOT EXISTS idx_quiz_type ON quiz_questions(question_type);
+CREATE INDEX IF NOT EXISTS idx_quiz_difficulty ON quiz_questions(difficulty);
+
+-- 闯关答题记录表
+CREATE TABLE IF NOT EXISTS quiz_attempts (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    question_id BIGINT NOT NULL,
+    user_answer VARCHAR(100) NOT NULL,
+    is_correct BOOLEAN DEFAULT FALSE,
+    points_earned INT DEFAULT 0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (question_id) REFERENCES quiz_questions(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_quiz_attempts_user ON quiz_attempts(user_id);
+CREATE INDEX IF NOT EXISTS idx_quiz_attempts_question ON quiz_attempts(question_id);
+
 -- 插入测试用户（密码：123456，使用BCrypt加密）
 INSERT INTO users (username, email, password, subscription_type, status, role)
 SELECT 'admin', 'admin@example.com', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOcd7qa8qkrVm', 'premium', 'active', 'PREMIUM'
@@ -184,6 +217,19 @@ WHERE NOT EXISTS (SELECT 1 FROM srs_items WHERE user_id = 1 AND word = 'hello');
 INSERT INTO user_reward_balance (user_id, points)
 SELECT 1, 100
 WHERE NOT EXISTS (SELECT 1 FROM user_reward_balance WHERE user_id = 1);
+
+-- 闯关模式种子题目数据
+INSERT INTO quiz_questions (question_type, word, uk_phonetic, us_phonetic, correct_answer, option_a, option_b, option_c, option_d, difficulty, points_reward) VALUES
+('phonetic_select', 'hello', '/həˈləʊ/', '/hɛˈloʊ/', 'A', '/həˈləʊ/', '/hɛˈloʊ/', '/heˈloʊ/', '/huːˈləʊ/', 1, 10),
+('phonetic_select', 'apple', '/ˈæpl/', '/ˈæpəl/', 'B', '/ˈæpəl/', '/ˈæpl/', '/ˈeɪpl/', '/ˈɑːpl/', 1, 10),
+('phonetic_select', 'banana', '/bəˈnɑːnə/', '/bəˈnænə/', 'A', '/bəˈnɑːnə/', '/bəˈnænə/', '/bænənə/', '/bɑːˈnɑːnə/', 2, 15),
+('word_select', '/kæt/', NULL, NULL, 'cat', 'cut', 'kit', 'coat', 1, 10),
+('word_select', '/dɒg/', NULL, NULL, 'dog', 'duck', 'dig', 'dug', 1, 10),
+('word_select', '/ˈbʌtərflaɪ/', NULL, NULL, 'butterfly', 'beautiful', 'batterfly', 'butterfli', 2, 15),
+('word_select', '/ɪntrəˈdʌkʃn/', NULL, NULL, 'introduction', 'intruduction', 'introduction', 'introducton', 3, 20),
+('pronunciation_match', 'water', '/ˈwɔːtər/', '/ˈwɑːtər/', 'A', 'water', 'warter', 'worter', 'waiter', 2, 15),
+('pronunciation_match', 'school', '/skuːl/', '/skuːl/', 'B', 'school', 'skool', 'shcool', 'schoole', 1, 10),
+('pronunciation_match', 'computer', '/kəmˈpjuːtər/', '/kəmˈpjuːtɚ/', 'A', 'computer', 'compueter', 'computor', 'compjuter', 3, 20);
 
 -- 显示创建的表
 SHOW TABLES;

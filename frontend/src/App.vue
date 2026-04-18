@@ -19,6 +19,8 @@
           <router-link to="/picture-book" class="nav-link">📚 绘本处理</router-link>
           <router-link to="/history" class="nav-link">📋 查询历史</router-link>
           <router-link to="/favorites" class="nav-link">⭐ 我的收藏</router-link>
+          <router-link to="/rewards" class="nav-link points-nav-link">🎁 {{ userPoints }} 积分</router-link>
+          <router-link to="/challenge" class="nav-link challenge-nav-link">🎮 闯关</router-link>
           <router-link to="/profile" class="nav-link">👤 个人中心</router-link>
           <router-link to="/admin" class="nav-link" v-if="isAdmin">⚙️ 管理员</router-link>
         </nav>
@@ -62,6 +64,9 @@
         <router-link to="/profile" class="floating-menu-item" @click="toggleFloatingMenu">
           <span class="menu-icon">👤</span> 个人中心
         </router-link>
+        <router-link to="/rewards" class="floating-menu-item" @click="toggleFloatingMenu">
+          <span class="menu-icon">🎁</span> 学习奖励
+        </router-link>
         <router-link to="/admin" class="floating-menu-item" @click="toggleFloatingMenu" v-if="isAdmin">
           <span class="menu-icon">⚙️</span> 管理员
         </router-link>
@@ -85,25 +90,50 @@ export default {
       isLoggedIn: false,
       floatingMenuOpen: false,
       isAdmin: false,
-      isDark: false
+      isDark: false,
+      userPoints: 0
     }
   },
   mounted() {
     this.checkLoginStatus()
     this.debugLoginStatus()
     this.initTheme()
+    this.loadUserPoints()
     this.$router.afterEach(() => {
       this.floatingMenuOpen = false
       this.checkLoginStatus()
+      if (this.isLoggedIn) {
+        this.loadUserPoints()
+      }
     })
     window.addEventListener('storage', this.handleStorageChange)
     window.addEventListener('focus', this.checkLoginStatus)
+    window.addEventListener('refresh-points', this.loadUserPoints)
   },
   beforeUnmount() {
     window.removeEventListener('storage', this.handleStorageChange)
     window.removeEventListener('focus', this.checkLoginStatus)
+    window.removeEventListener('refresh-points', this.loadUserPoints)
   },
   methods: {
+    async loadUserPoints() {
+      if (!this.isLoggedIn) {
+        this.userPoints = 0
+        return
+      }
+      try {
+        const userInfoStr = localStorage.getItem('userInfo')
+        const userInfo = JSON.parse(userInfoStr)
+        if (userInfo && userInfo.id) {
+          const { fetchRewardBalance } = await import('@/modules/reward/api.js')
+          const res = await fetchRewardBalance(userInfo.id)
+          this.userPoints = res.points || 0
+        }
+      } catch (e) {
+        console.error('加载积分失败:', e)
+        this.userPoints = 0
+      }
+    },
     checkLoginStatus() {
       const token = localStorage.getItem('token')
       const isValidToken = !!token &&
@@ -286,6 +316,40 @@ export default {
   color: white;
   background: linear-gradient(135deg, #FF7F50, #FFB65F);
   font-weight: 600;
+}
+
+.points-nav-link {
+  background: linear-gradient(135deg, #FFE066, #FFD700);
+  color: #8B4513 !important;
+  font-weight: 700;
+  animation: pointsPulse 2s ease-in-out infinite;
+}
+
+.points-nav-link:hover {
+  transform: scale(1.08) translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(255,215,0,0.4);
+}
+
+@keyframes pointsPulse {
+  0%, 100% { box-shadow: 0 2px 6px rgba(255,215,0,0.3); }
+  50% { box-shadow: 0 4px 12px rgba(255,215,0,0.5); }
+}
+
+.challenge-nav-link {
+  background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+  color: white !important;
+  font-weight: 700;
+  animation: challengePulse 2s ease-in-out infinite;
+}
+
+.challenge-nav-link:hover {
+  transform: scale(1.08) translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(255,107,107,0.4);
+}
+
+@keyframes challengePulse {
+  0%, 100% { box-shadow: 0 2px 6px rgba(255,107,107,0.3); }
+  50% { box-shadow: 0 4px 12px rgba(255,107,107,0.5); }
 }
 
 .auth-buttons {

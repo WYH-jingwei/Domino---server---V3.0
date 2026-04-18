@@ -15,6 +15,7 @@ import SrsTodayView from '../modules/srs/views/SrsTodayView.vue'
 import PronunciationView from '../modules/pronunciation/views/PronunciationView.vue'
 import RewardView from '../modules/reward/views/RewardView.vue'
 import CommentView from '../modules/comment/views/CommentView.vue'
+import ChallengeView from '../modules/quiz/views/ChallengeView.vue'
 
 // 路由规则（关键：path 必须和 App.vue 中 router-link 的 to 属性一致）
 const routes = [
@@ -95,6 +96,12 @@ const routes = [
         name: 'comments',
         component: CommentView,
         meta: { title: '评论区 - Domino' }
+    },
+    {
+        path: '/challenge',
+        name: 'challenge',
+        component: ChallengeView,
+        meta: { title: '音标闯关 - Domino' }
     },
     {
         path: '/:pathMatch(.*)*',
