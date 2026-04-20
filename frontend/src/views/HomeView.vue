@@ -53,49 +53,58 @@
       </h2>
       
       <div class="cards-grid">
-        <router-link to="/query" class="card-item">
+        <div class="card-item" @click="handleCardClick('/query')">
           <div class="card-emoji">📁</div>
           <h3>批量导入</h3>
           <p>支持 TXT/CSV 文件批量导入，一次处理多个单词，效率提升数倍</p>
-        </router-link>
-        
-        <router-link to="/query" class="card-item">
+        </div>
+
+        <div class="card-item" @click="handleCardClick('/query')">
           <div class="card-emoji">🔍</div>
           <h3>精准查询</h3>
           <p>区分英式音标和美式音标，提供准确发音参考</p>
-        </router-link>
-        
-        <router-link to="/pronunciation" class="card-item">
+        </div>
+
+        <div class="card-item" @click="handleCardClick('/pronunciation')">
           <div class="card-emoji">🔊</div>
           <h3>发音播报</h3>
           <p>AI 发音标准发音，支持反复听练，培养正确语感</p>
-        </router-link>
-        
-        <router-link to="/picture-book" class="card-item">
+        </div>
+
+        <div class="card-item" @click="handleCardClick('/picture-book')">
           <div class="card-emoji">📚</div>
           <h3>绘本处理</h3>
           <p>智能分析绘本内容，提取重点词汇和音标</p>
-        </router-link>
-        
-        <router-link to="/favorites" class="card-item">
+        </div>
+
+        <div class="card-item" @click="handleCardClick('/favorites')">
           <div class="card-emoji">⭐</div>
           <h3>我的收藏</h3>
           <p>收藏重点单词和音标，随时复习巩固</p>
-        </router-link>
-        
-        <router-link to="/history" class="card-item">
+        </div>
+
+        <div class="card-item" @click="handleCardClick('/history')">
           <div class="card-emoji">📊</div>
           <h3>学习历史</h3>
           <p>记录学习轨迹，追踪进步历程</p>
-        </router-link>
+        </div>
       </div>
     </section>
   </div>
 </template>
 
 <script>
+import { useRouter } from 'vue-router'
+
 export default {
   name: 'HomeView',
+  setup() {
+    const router = useRouter()
+    
+    return {
+      router
+    }
+  },
   data() {
     return {
       isLoggedIn: false
@@ -111,12 +120,22 @@ export default {
   methods: {
     checkLoginStatus() {
       const token = localStorage.getItem('token')
-      this.isLoggedIn = !!token && token !== 'null' && token !== 'undefined'
+      const userInfo = localStorage.getItem('userInfo')
+      this.isLoggedIn = !!token && token !== 'null' && token !== 'undefined' && !!userInfo
     },
     handleStorageChange(e) {
-      if (e.key === 'token') {
+      if (e.key === 'token' || e.key === 'userInfo') {
         this.checkLoginStatus()
       }
+    },
+    handleCardClick(path) {
+      if (!this.isLoggedIn) {
+        this.$message.warning('请先登录后再使用此功能')
+        this.router.push('/login')
+        return
+      }
+      
+      this.router.push(path)
     }
   }
 }

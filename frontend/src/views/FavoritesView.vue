@@ -127,7 +127,7 @@
       <div class="empty-icon">★</div>
       <h3 class="empty-title">暂无收藏单词</h3>
       <p class="empty-text">在查询单词时点击星标按钮，将单词添加到收藏夹中。</p>
-      <router-link to="/search" class="floating-btn btn-primary">
+      <router-link to="/query" class="floating-btn btn-primary">
         去查询单词
       </router-link>
     </div>
@@ -300,10 +300,8 @@ export default {
     },
     
     requery(word) {
-      this.$router.push({
-        path: '/search',
-        query: { text: word }
-      })
+      // 使用正确的路由路径 /query（不是 /search）
+      window.location.href = window.location.origin + window.location.pathname + '#/query?text=' + encodeURIComponent(word)
     },
     
     playSound(url) {

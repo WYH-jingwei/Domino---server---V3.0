@@ -221,13 +221,15 @@ const failedCount = computed(() => {
 });
 
 // 页面挂载
-onMounted(() => {
+onMounted(async () => {
   const userInfoStr = localStorage.getItem('userInfo');
   if (!userInfoStr) {
     router.push('/login');
     return;
   }
-  loadFavorites();
+  
+  // 先加载收藏列表（从后端同步）
+  await loadFavorites();
   
   // 支持多种方式获取查询参数（兼容hash模式）
   const queryText = route.query.text || 
@@ -240,12 +242,47 @@ onMounted(() => {
   }
 });
 
-// 加载收藏列表
-const loadFavorites = () => {
+// 加载收藏列表（优先从后端同步，失败时使用本地缓存）
+const loadFavorites = async () => {
+  try {
+    // 优先从后端获取真实收藏数据
+    const userInfoStr = localStorage.getItem('userInfo');
+    if (userInfoStr) {
+      const userInfo = JSON.parse(userInfoStr);
+      if (userInfo.id) {
+        const response = await request.get('/queries/favorites', {
+          params: { 
+            userId: userInfo.id,
+            pageSize: 1000  // 获取所有收藏
+          }
+        });
+        
+        if (response.data && response.data.success && response.data.data) {
+          // 从后端数据提取单词列表
+          const serverFavorites = response.data.data.map((item: any) => 
+            item.word?.toLowerCase() || ''
+          ).filter(Boolean);
+          
+          // 用后端数据覆盖本地缓存（确保以数据库为准）
+          favorites.value = serverFavorites;
+          saveFavorites();
+          
+          console.log(`✅ 已从后端同步收藏列表：${serverFavorites.length} 个单词`);
+          return;
+        }
+      }
+    }
+  } catch (e) {
+    console.warn('从后端加载收藏失败，使用本地缓存:', e);
+  }
+  
+  // 降级：使用 localStorage 缓存
   try {
     const saved = localStorage.getItem('favorites');
     if (saved) {
       favorites.value = JSON.parse(saved);
+    } else {
+      favorites.value = [];
     }
   } catch (e) {
     console.error('加载收藏失败:', e);
